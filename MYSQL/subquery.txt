@@ -1,0 +1,283 @@
+Good Morning All....
+
+1281@thekiranacademy.com
+
+Revision:
+1)alter commands
+
+alter table student add email varchar(20);
+alter table student drop email;
+
+2)drop table student;---- all rows and its structure is removed.
+
+3)truncate table student; --- it removes all rows and structure as it is.
+
+logical operator
+and or not
+
+select *from student where marks>=60 and marks<=100;
+select *from student where marks>=60 or city='pune';
+select *from student where not city='pune' 
+
+in and not in operator
+select *from student where age in(20,30,45);
+select *from student where age not in(20,30,45);
+
+Between and not between 
+select *from student where age between 20 and 60;
+select *from student where age not between 20 and 60;
+
+Aggregate function-
+1)sum()-  select sum(marks) from student;
+2)min()-select min(marks) from student;
+3)max()-select max(marks) from student;
+4)avg()- select avg(marks) from student;
+5)count()- select count(marks) from student;
+
+
+Todays Agenda-
+1)subquery
+2)order by clause
+3)limit and offset
+4)null ,is null
+5)group by and having clause
+
+1)subquery-  query contains another query
+
+Highest marks-
+select *from student   where marks=  (select max(marks) from student);
+
+lowest marks-
+select *from student where marks=(select min(marks) from student);
+
+
+second highest marks
+select max(marks) from student where marks <(select max(marks) from student);
+
+second lowest marks
+select min(marks) from student where marks>(select min(marks) from student);
+
+
+2)order by-    ascending order and descending order
+select *from student order by marks;
+
+select *from student order by marks desc;
+
+3)limit-
+Top 5 highest marks-
+select *from student order by marks desc limit 5;
+
+second highest-
+select *from student order by marks desc limit 1 offset 1;
+
+second lowest -
+ select *from student order by marks limit 1 offset 1;
+
+first 2 records skip and  display 3 records -
+select *from student limit 3 offset 2;
+
+3)null and is not null
+select *from student where city is null;
+select *from student where city is not  null;
+
+
+4)group by and having clause-
+mysql> select profile,sum(salary) from  employee group by  profile;
++---------+-------------+
+| profile | sum(salary) |
++---------+-------------+
+| dev     |      102000 |
+| test    |       31000 |
++---------+-------------+
+2 rows in set (0.00 sec)
+
+5          3          10      7
+dev     tester      sales    trainer
+131000   45000      40000     120000
+
+5)select profile whose sum of salary is greater than 50000.
+
+select profile,sum(salary) from employee group by profile  having sum(salary)>50000;
+
+select profile , count(salary) from employee group by profile having sum(salary)>50000;
+
+
+MySQL task 3-
+
+
+mysql> select * from employee;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    2 | raj   | test    | raj@gmail.com   |  21000 |   33 |         17 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+5 rows in set (0.00 sec)
+
+mysql> alter table employee add branch_location varchar(50);
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee;
++------+-------+---------+-----------------+--------+------+------------+-----------------+
+| id   | name  | profile | email           | salary | age  | experience | branch_location |
++------+-------+---------+-----------------+--------+------+------------+-----------------+
+|    2 | raj   | test    | raj@gmail.com   |  21000 |   33 |         17 | NULL            |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 | NULL            |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 | NULL            |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 | NULL            |
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 | NULL            |
++------+-------+---------+-----------------+--------+------+------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> select sum(salary) as total_salary_expenses from employee;
++-----------------------+
+| total_salary_expenses |
++-----------------------+
+|                160000 |
++-----------------------+
+1 row in set (0.01 sec)
+
+mysql> select max(salary) from employee where profile='test';
++-------------+
+| max(salary) |
++-------------+
+|       26000 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql> select avg(experience) from employee;
++-----------------+
+| avg(experience) |
++-----------------+
+|         20.8000 |
++-----------------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary from employee order by salary desc limit 1;
++------+--------+
+| name | salary |
++------+--------+
+| raj  |  51000 |
++------+--------+
+1 row in set (0.01 sec)
+
+mysql> select name,experience from employee order by salary asc limit 1;
++------+------------+
+| name | experience |
++------+------------+
+| rani |         27 |
++------+------------+
+1 row in set (0.00 sec)
+
+mysql> select count(*) from employee;
++----------+
+| count(*) |
++----------+
+|        5 |
++----------+
+1 row in set (0.03 sec)
+
+mysql> select name,salary from employee where profile='test' and salary>25000;
++-------+--------+
+| name  | salary |
++-------+--------+
+| radha |  26000 |
++-------+--------+
+1 row in set (0.00 sec)
+
+mysql> update employee set profile='support' where name='radha';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from employee;
++------+-------+---------+-----------------+--------+------+------------+-----------------+
+| id   | name  | profile | email           | salary | age  | experience | branch_location |
++------+-------+---------+-----------------+--------+------+------------+-----------------+
+|    2 | raj   | test    | raj@gmail.com   |  21000 |   33 |         17 | NULL            |
+|    3 | radha | support | radha@gmail.com |  26000 |   38 |         21 | NULL            |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 | NULL            |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 | NULL            |
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 | NULL            |
++------+-------+---------+-----------------+--------+------+------------+-----------------+
+5 rows in set (0.00 sec)
+
+mysql> select max(salary) from employee where salary<(select max(salary) from employee);
++-------------+
+| max(salary) |
++-------------+
+|       26000 |
++-------------+
+1 row in set (0.01 sec)
+
+mysql> select salary from emmployee order by salary asc limit 1 offset 1;
+ERROR 1146 (42S02): Table 'capgemini.emmployee' doesn't exist
+mysql> select salary from employee order by salary asc limit 1 offset 1;
++--------+
+| salary |
++--------+
+|  21000 |
++--------+
+1 row in set (0.00 sec)
+
+mysql> select avg(salary) from employee where profile='dev';
++-------------+
+| avg(salary) |
++-------------+
+|  37666.6667 |
++-------------+
+1 row in set (0.00 sec)
+
+mysql>  select profile,avg(salary) from employee where profile='dev';
++---------+-------------+
+| profile | avg(salary) |
++---------+-------------+
+| dev     |  37666.6667 |
++---------+-------------+
+1 row in set (0.00 sec)
+
+mysql> select name,salary,experience from employee order by experience asc limit 1;
++------+--------+------------+
+| name | salary | experience |
++------+--------+------------+
+| raj  |  51000 |         12 |
++------+--------+------------+
+1 row in set (0.00 sec)
+
+mysql> select name,age,salary from employee where salary=(select max(salary) from employee) order by age asc limit 1;
++------+------+--------+
+| name | age  | salary |
++------+------+--------+
+| raj  |   32 |  51000 |
++------+------+--------+
+1 row in set (0.00 sec)
+
+truncate table employee;
+
+
+
+summary/interview question
+
+Todays Agenda-
+1)subquery
+2)order by clause
+3)limit and offset
+4)null ,is null
+5)group by and having clause
+
+
+1)what is subquery and give mi example?
+2)To display second highest and second lowest person salary?
+3)how to display records in ascending and descending order?
+4)what is limit,offset?
+5)how to display 1st five topper?
+6)what is null and is null?
+7)explain group by and having clause with example?
+
+
+
+
+

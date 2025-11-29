@@ -1,0 +1,44 @@
+
+# 1. Append data to an existing file: Write a program that appends new data to an existing file.
+# 2. Copy a file: Create a program that copies the contents of one file to another.
+# 3. Merge two files: Write a program that merges the contents of two files into a single file.
+# 4. Count the number of lines in a file: Create a program that counts the number of lines in a file.
+# 5. Count the number of words in a file: Write a program that counts the number of words in a file.
+# 6. Find a specific word in a file: Create a program that searches for a specific word in a file and returns its frequency.
+# 7. Replace a word in a file: Write a program that replaces a specific word with another word in a file.
+# 8. Delete a line from a file: Create a program that deletes a specific line from a file.
+# 9. Read a specific line from a file:
+# Write a program that reads and prints a specific line number from a file.
+
+# 10. Reverse the contents of a file:
+# Create a program that reads a file and writes its contents in reverse order (line by line or word by word) into a new file.
+
+# 11. Sort lines in a file:
+# Write a program that reads lines from a file and writes them into another file in sorted order.
+
+# 12. Remove blank lines from a file:
+# Create a program that removes all empty lines from a file.
+
+# 13. Find and print the longest line in a file:
+# Write a program that finds the longest line (by character count) in a file and prints it.
+
+# 14. Count character frequency in a file:
+# Create a program that counts how many times each character (a-z) appears in a file.
+
+# 15. Convert file content to uppercase/lowercase:
+# Write a program that reads the contents of a file and writes them to another file in all uppercase or lowercase letters.
+
+# 16. Split a file into multiple files:
+# Create a program that splits a large file into smaller files (e.g., every N lines).
+
+# 17. Count the number of characters in a file:
+# Write a program that counts the total number of characters in a file.
+
+# 18. Display the last N lines of a file (like tail):
+# Write a program that reads and displays the last N lines from a file.
+
+# 19. Check if a file exists and is readable:
+# Write a program that checks whether a file exists and whether the user has read permissions.
+
+# 20. Backup a file before modification:
+# Before modifying a file (like replacing or deleting content), create a program that creates a backup copy of the original file.

@@ -1,0 +1,317 @@
+Good Morning All....
+Revision:
+
+CRUD Operation
+
+C- create table
+create table student(rollno int,name varchar(20),city varchar(20),marks int);
+
+Insert records-
+   insert into student values(1,"john","pune",78);
+
+R-  Read records
+select * from student;
+
+U- Update records-
+update student set  marks=50 
+where rollno=1
+
+D- delete records-
+delete from  student where rollno=1;
+
+
+
+Todays Agenda-
+Alter ,drop, truncate commands
+operator- Logical operator
+in and not in
+between and not between 
+like clause
+null ,is null
+Aggregate function
+
+
+Alter command-to add or remove colume in exisiting table
+syntax-
+
+alter table table_name 
+add col_name datatype;
+
+alter table student  
+add email  varchar(50);
+
+
+alter table table_name 
+drop col_name;
+
+alter table student 
+drop email;
+
+
+truncate command-it delete all rows but table structure is present as it is.
+syntax- truncate table table_name;
+truncate table book;
+
+
+desc book;
++-------+-------------+------+-----+---------+-------+
+| Field | Type        | Null | Key | Default | Extra |
++-------+-------------+------+-----+---------+-------+
+| id    | int         | YES  |     | NULL    |       |
+| name  | varchar(20) | YES  |     | NULL    |       |
+| price | int         | YES  |     | NULL    |       |
++-------+-------------+------+-----+---------+-------+
+
+drop command-it drop all rows and its table structure also.
+syntax- drop table table_name;
+drop  table book;
+
+mysql> desc book;
+ERROR 1146 (42S02): Table '1281db.book' doesn't exist
+
+
+DDL commands- Data Defination Language-
+    create ,alter,drop,truncate
+
+DQL-Data query language-
+    select
+
+DML- Data Manipulation Language-
+    insert,update,delete
+
+
+Comparision operator-
+== != > >= < <=
+
+Logical operator-
+and or not
+and-   if both condition is true then result is true
+or- if any one condition is true then result is true
+not---- true ---false   false---true
+
+mysql> select *from student;
++--------+--------+--------+-------+
+| rollno | name   | city   | marks |
++--------+--------+--------+-------+
+|      1 | john   | pune   |    70 |
+|      2 | blake  | pune   |    70 |
+|      3 | martin | nagar  |    65 |
+|      4 | tiger  | pune   |    10 |
+|      5 | joe    | nashik |    55 |
+|      6 | aryan  | NULL   |    77 |
++--------+--------+--------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select *from student where city='pune' and marks=70;
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      1 | john  | pune |    70 |
+|      2 | blake | pune |    70 |
++--------+-------+------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select *from student where city='pune' and marks=75;
+Empty set (0.00 sec)
+
+mysql> select *from student where marks>=60 and marks<=100;
++--------+--------+-------+-------+
+| rollno | name   | city  | marks |
++--------+--------+-------+-------+
+|      1 | john   | pune  |    70 |
+|      2 | blake  | pune  |    70 |
+|      3 | martin | nagar |    65 |
+|      6 | aryan  | NULL  |    77 |
++--------+--------+-------+-------+
+4 rows in set (0.01 sec)
+
+mysql> select *from student where city='mumbai' or marks<=60;
++--------+-------+--------+-------+
+| rollno | name  | city   | marks |
++--------+-------+--------+-------+
+|      4 | tiger | pune   |    10 |
+|      5 | joe   | nashik |    55 |
++--------+-------+--------+-------+
+2 rows in set (0.01 sec)
+
+mysql> select *from student where not city="pune";
++--------+--------+--------+-------+
+| rollno | name   | city   | marks |
++--------+--------+--------+-------+
+|      3 | martin | nagar  |    65 |
+|      5 | joe    | nashik |    55 |
++--------+--------+--------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select *from student where not city="pune" and (city="nagar" and marks=65);
++--------+--------+-------+-------+
+| rollno | name   | city  | marks |
++--------+--------+-------+-------+
+|      3 | martin | nagar |    65 |
++--------+--------+-------+-------+
+1 row in set (0.00 sec)
+======================
+in and not in
+mysql> select *from student;
++--------+--------+--------+-------+
+| rollno | name   | city   | marks |
++--------+--------+--------+-------+
+|      1 | john   | pune   |    70 |
+|      2 | blake  | pune   |    70 |
+|      3 | martin | nagar  |    65 |
+|      4 | tiger  | pune   |    10 |
+|      5 | joe    | nashik |    55 |
+|      6 | aryan  | NULL   |    77 |
++--------+--------+--------+-------+
+6 rows in set (0.00 sec)
+
+mysql> select *from student where marks in (65,55,77);
++--------+--------+--------+-------+
+| rollno | name   | city   | marks |
++--------+--------+--------+-------+
+|      3 | martin | nagar  |    65 |
+|      5 | joe    | nashik |    55 |
+|      6 | aryan  | NULL   |    77 |
++--------+--------+--------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select *from student where marks not in (65,55,77);
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      1 | john  | pune |    70 |
+|      2 | blake | pune |    70 |
+|      4 | tiger | pune |    10 |
++--------+-------+------+-------+
+=================================
+between and not between 
+mysql> select *from student where marks between 60 and 80;
++--------+--------+-------+-------+
+| rollno | name   | city  | marks |
++--------+--------+-------+-------+
+|      1 | john   | pune  |    70 |
+|      2 | blake  | pune  |    70 |
+|      3 | martin | nagar |    65 |
+|      6 | aryan  | NULL  |    77 |
++--------+--------+-------+-------+
+4 rows in set (0.01 sec)
+
+mysql> select *from student where marks not  between 60 and 80;
++--------+-------+--------+-------+
+| rollno | name  | city   | marks |
++--------+-------+--------+-------+
+|      4 | tiger | pune   |    10 |
+|      5 | joe   | nashik |    55 |
++--------+-------+--------+-------+
+==================
+like operator-
+
+%-   multiple character
+_  -single character
+
+mysql> select *from student;
++--------+--------+--------+-------+
+| rollno | name   | city   | marks |
++--------+--------+--------+-------+
+|      1 | john   | pune   |    70 |
+|      2 | blake  | pune   |    70 |
+|      3 | martin | nagar  |    65 |
+|      4 | tiger  | pune   |    10 |
+|      5 | joe    | nashik |    55 |
+|      6 | aryan  | NULL   |    77 |
++--------+--------+--------+-------+
+mysql> select *from student where city like 'p%';
++--------+-------+------+-------+
+| rollno | name  | city | marks |
++--------+-------+------+-------+
+|      1 | john  | pune |    70 |
+|      2 | blake | pune |    70 |
+|      4 | tiger | pune |    10 |
++--------+-------+------+-------+
+3 rows in set (0.01 sec)
+
+mysql> select *from student where city like '%r';
++--------+--------+-------+-------+
+| rollno | name   | city  | marks |
++--------+--------+-------+-------+
+|      3 | martin | nagar |    65 |
++--------+--------+-------+-------+
+1 row in set (0.00 sec)
+
+mysql> select *from student where name like '%n';
++--------+--------+-------+-------+
+| rollno | name   | city  | marks |
++--------+--------+-------+-------+
+|      1 | john   | pune  |    70 |
+|      3 | martin | nagar |    65 |
+|      6 | aryan  | NULL  |    77 |
++--------+--------+-------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select *from student where name like '%r%';
++--------+--------+-------+-------+
+| rollno | name   | city  | marks |
++--------+--------+-------+-------+
+|      3 | martin | nagar |    65 |
+|      4 | tiger  | pune  |    10 |
+|      6 | aryan  | NULL  |    77 |
++--------+--------+-------+-------+
+3 rows in set (0.00 sec)
+
+mysql> select *from student where name like 'j_e';
++--------+------+--------+-------+
+| rollno | name | city   | marks |
++--------+------+--------+-------+
+|      5 | joe  | nashik |    55 |
++--------+------+--------+-------+
+1 row in set (0.00 sec)
+
+mysql> select *from student where name like 'j_%';
++--------+------+--------+-------+
+| rollno | name | city   | marks |
++--------+------+--------+-------+
+|      1 | john | pune   |    70 |
+|      5 | joe  | nashik |    55 |
++--------+------+--------+-------+
+2 rows in set (0.00 sec)
+
+
+======================
+Aggregate function-
+1)sum()-   select sum(marks) from student;
+2)max()-   select max(marks) from student;
+3)min()-   select max(marks) from student;
+4)avg()-   select avg(marks) from student;
+5)count()- select count(marks) from student;
+
+summary:
+Alter ,drop, truncate commands
+operator- Logical operator
+in and not in
+between and not between 
+like clause
+null ,is null
+Aggregate function
+
+
+interview questions
+1)how to add and remove column in exisiting table?
+2)explain logical operator with example?
+3)what is in and not in ,between and not between operator?
+4)explain like clause with examples?
+5)what is aggregate function? Explain with examples?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

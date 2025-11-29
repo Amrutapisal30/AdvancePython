@@ -1,0 +1,255 @@
+Good Morning All.....
+Revision:
+
+subquery-query contains another query 
+second highest marks
+second lowest marks
+
+order by clause-
+select *from student order by marks;
+select *from student order by marks desc;
+
+
+select *from student limit 3;
+select *from student limit 3 offset 2;
+
+select profile,sum(salary)from employee group by profile
+
+dev      100000
+testing  50000
+
+select profile,sum(salary)from employee group by profile having sum(salary)>50000;
+dev      100000
+
+todays Agenda-
+
+join and its types
+
+
+                        Hospital management system
+
+Hospital              Doctor           Patient          Nurse    Wards   bill
+
+4 types relationship
+1)one to one relationship
+
+person---- adhar card
+
+2)one to many relationship
+person----- bank account
+
+3)many to one relationship
+
+4)many to many relationship
+
+create table stud(id int primary key,name varchar(20),age int);
+insert into stud values(1,'john',45),(2,'blake',35),(3,'martin',20);
+
+
+create table address (id int,city varchar(20),forigen key(id) references stud(id));
+insert into address values(1,'pune');
+insert into address values(2,'mumbai');
+
+select *from stud;
+select *from address;
+
+
+
+inner join-
+syntax-
+
+select *from table1
+inner join table2
+on table1.colname=table2.colname
+
+select *from stud 
+inner join address
+on stud.id=address.id;
+
+1)Inner join-
+select *from stud inner join address on stud.id=address.id;
+select s.id,s.name,s.age,a.city from stud s inner join address  a on s.id=a.id;
+
+2)Left join-
+select *from stud left join address on stud.id=address.id;
+select s1.id,s1.name,s1.age,a1.city from stud s1 left join address a1 on s1.id=a1.id;
+
+3)Right join-
+select *from stud right join address on stud.id=address.id;
+select s1.id,s1.name,s1.age,a1.city from stud s1 right join address a1 on s1.id=a1.id;
+
+4)cross join-
+select *from stud cross join address;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SQL Constraints
+SQL constraints are used to specify rules for the data in a table.
+
+Constraints are used to limit the type of data that can go into a table. This ensures the accuracy and reliability of the data in the table. If there is any violation between the constraint and the data action, the action is aborted.
+
+Constraints can be column level or table level. Column level constraints apply to a column, and table level constraints apply to the whole table.
+
+The following constraints are commonly used in SQL:
+1)NOT NULL - Ensures that a column cannot have a NULL value
+2)UNIQUE - Ensures that all values in a column are different
+3)PRIMARY KEY - A combination of a NOT NULL and UNIQUE. Uniquely identifies each row in a table
+4)FOREIGN KEY - Prevents actions that would destroy links between tables
+5)CHECK - Ensures that the values in a column satisfies a specific condition
+6)DEFAULT - Sets a default value for a column if no value is specified
+7)CREATE INDEX - Used to create and retrieve data from the database very quickly
+
+
+1)SQL NOT NULL Constraint
+By default, a column can hold NULL values.
+
+The NOT NULL constraint enforces a column to NOT accept NULL values.
+
+
+
+2)The UNIQUE constraint ensures that all values in a column are different.
+
+Both the UNIQUE and PRIMARY KEY constraints provide a guarantee for uniqueness for a column or set of columns.
+
+A PRIMARY KEY constraint automatically has a UNIQUE constraint.
+
+However, you can have many UNIQUE constraints per table, but only one PRIMARY KEY constraint per table.
+CREATE TABLE Persons (
+    ID int NOT NULL,
+    LastName varchar(255) NOT NULL,
+    FirstName varchar(255),
+    Age int,
+    UNIQUE (ID)
+);
+
+3)The PRIMARY KEY constraint is used to uniquely identify each record in a table.
+
+Primary keys must contain unique values, and cannot contain NULL values.
+
+Each table can have only ONE primary key. The primary key can be a single column or a combination of columns.
+
+4)SQL FOREIGN KEY Constraint
+The FOREIGN KEY constraint is used to prevent actions that would destroy links between tables.
+
+A FOREIGN KEY is a field (or collection of fields) in one table, that refers to the PRIMARY KEY in another table.
+
+The table with the foreign key is called the child table, and the table with the primary key is called the referenced or parent table.
+
+5)SQL CHECK Constraint
+The CHECK constraint is used to limit the value range that can be placed in a column.
+
+If you define a CHECK constraint on a column it will allow only certain values for this column.
+
+If you define a CHECK constraint on a table it can limit the values in certain columns based on values in other columns in the row.
+
+6)SQL DEFAULT Constraint
+The DEFAULT constraint is used to set a default value for a column.
+
+The default value will be added to all new records, if no other value is specified.
+
+
+
+create table person(
+id int NOT NULL ,
+mobno int primary key,
+city varchar(20) default 'pune',
+age int CHECK (age>=18));
+
+
+mysql> insert into person values(1,985678,'mumbai',45);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from person;
++----+--------+--------+------+
+| id | mobno  | city   | age  |
++----+--------+--------+------+
+|  1 | 985678 | mumbai |   45 |
++----+--------+--------+------+
+1 row in set (0.00 sec)
+
+mysql> insert into person values(2,885678,'nagar',15);
+ERROR 3819 (HY000): Check constraint 'person_chk_1' is violated.
+
+mysql> insert into person(id,mobno,age) values(2,885678,34);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from person;
++----+--------+--------+------+
+| id | mobno  | city   | age  |
++----+--------+--------+------+
+|  2 | 885678 | pune   |   34 |
+|  1 | 985678 | mumbai |   45 |
+
+
+
+summary:
+constarints-
+The following constraints are commonly used in SQL:
+1)NOT NULL - Ensures that a column cannot have a NULL value
+2)UNIQUE - Ensures that all values in a column are different
+3)PRIMARY KEY - A combination of a NOT NULL and UNIQUE. Uniquely identifies each row in a table
+4)FOREIGN KEY - Prevents actions that would destroy links between tables
+5)CHECK - Ensures that the values in a column satisfies a specific condition
+6)DEFAULT - Sets a default value for a column if no value is specified
+7)CREATE INDEX - Used to create and retrieve data from the database very quickly
+
+join and its types
+1)inner join
+2)left join
+3)right join
+4)cross join
+
+interview question
+1)Explain joins with example?
+2)how to connect one table to another table?
+3)what is difference between primary key and unique key.
+4)Explain primary key and forigen key with example?
+5)what is constraints and its types?
+6)what is check ,default constraints?
+7)what is cross ,inner join?
+
+what is Normalization,cursor,triggers,view,index,SQL Injections,Data types,DCL,TCL -commit,rollback,savepoint
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

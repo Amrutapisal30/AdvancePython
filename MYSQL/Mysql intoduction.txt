@@ -1,0 +1,161 @@
+Good Morning All......
+Revision:
+OOPS Interview questions
+
+
+
+
+MySQL workbench 8.0
+
+Todays Agenda-
+MYSQL
+Advantages of MySQL
+SQl commands-DDL,DML,DCL,TCL
+
+
+
+
+
+MySQL is an open-source relational database management system (RDBMS) that uses Structured Query Language (SQL) to manage and interact with data. It’s one of the most widely used databases in the world, commonly used in web applications, enterprise systems, and cloud services.
+
+It organizes data into tables (rows and columns) and allows relationships between them, making it easier to store, retrieve, and manage large amounts of information efficiently.
+
+🔹 Advantages of MySQL
+
+1)Open Source & Free
+
+MySQL is free to use under the GPL license, making it cost-effective for startups and enterprises.
+
+Paid enterprise editions are also available with extra features and support.
+
+2)Cross-Platform Support
+
+Works on many operating systems like Windows, Linux, macOS, and UNIX.
+
+3)Ease of Use
+
+Simple to install, configure, and learn compared to many other databases.
+
+SQL is easy to understand, even for beginners.
+
+4)Performance & Speed
+
+Optimized for read-heavy workloads, making it very fast for web applications (e.g., WordPress, Facebook, YouTube use MySQL).
+
+5)Scalability
+
+Handles small applications (single users) to large-scale enterprise solutions with millions of records.
+
+Supports replication and clustering for high availability.
+
+6)Security
+
+Provides strong user authentication, access privileges, SSL support, and encryption functions.
+
+7)Community & Support
+
+Huge community of developers, extensive documentation, and tutorials available.
+
+Backed by Oracle Corporation, ensuring continuous updates and stability.
+
+8)Integration
+
+Easily integrates with many programming languages (PHP, Python, Java, Node.js, etc.) and frameworks.
+
+Works well with popular web servers like Apache and Nginx.
+
+
+Summary:
+MYSQL
+
+Advantages of MYSQL
+Commands
+1)DDL- Data Definition Language-
+              create,drop,alter,rename
+2)DQL- Data Query Language-
+                 select
+3)DML-data Manipulation Language-
+           insert,update,delete
+4)DCL-data control Language-
+           Grant,revoke
+5)TCL- transaction control Language- 
+        commit,savepoint
+
+Query-
+1)create database database_name
+
+   create database python_1281
+
+2)show databases;  ---- it returns list of database;
+
+3)use database_name;
+use   python_1281;
+
+4)create table table_name(col1 datatype,col2 datatype,..... col datatype)
+
+create table student(rollno int,name varchar(20),marks int,city varchar(20));
+
+5)show tables;   ---- it return list of tables;
+
+mysql> create database python_1281;
+Query OK, 1 row affected (0.09 sec)
+
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+        |
+| python_1281                   |
+| sys                |
++--------------------+
+29 rows in set (0.07 sec)
+
+mysql> use python_1281;
+Database changed
+mysql> create table student(rollno int,name varchar(20),marks int,city varchar(20));
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> show tables;
++-----------------------+
+| Tables_in_python_1281 |
++-----------------------+
+| student               |
++-----------------------+
+1 row in set (0.01 sec)
+
+
+Interview question
+1)what is MYSQL?
+2)what is advantages of MYSQL?
+3)explain commands in MYQL>
+4)what is difference between DDL,DML,DQL?
+5)how to create a database and tables?
+6)how to show databases and tables?
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

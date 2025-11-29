@@ -1,0 +1,99 @@
+Good Morning All.....
+Types of variables and methods
+
+1)instance variable-
+2)class/static variable-
+3)local variable-
+
+types of Methods-
+1)instance method-
+2)classmethod
+3)staticmethod
+
+MySQL workbench 8.0
+
+oops project
+
+Todays Agenda-
+OOPS Interview question
+
+
+
+Basic OOPs Interview Questions in Python
+1)What are the main principles of Object-Oriented Programming?
+  class,object,encapsulation,polymorphism,,inheritance,data abstraction
+2)Explain class with example?
+3)what is object?
+4)What is the difference between a class and an object in Python?
+5)What is the purpose of the __init__ method?
+ #__init__()
+# The  __init__() method is automatically executed when an object of a class is
+#  created.
+# The method is useful to initialize the variables of the class object
+
+6)What does the self keyword represent in a Python class?
+# it is a reference variable which is pointing to current object
+# use of self is to access the functionality of the object within class
+
+7)How do you create an object of a class in Python?
+obj_name=class_name()
+
+8)What is encapsulation and how is it implemented in Python?
+  encapsulation means binding of attributes and methods in a single unit
+  class is a example of encapsulation
+9)What is inheritance and how does it work in Python?
+10)what is advantages of inheritance
+11)Explain Types of inheritance
+12)How is method overriding different from method overloading in Python?
+13)what is super keyword?
+14)What are access specifiers in Python? (public, protected, private)
+15)what is difference between multiple and multilevel inheritance?
+16)what is hybrid inheritance?
+17)What is the difference between instance variables and class variables?
+
+Intermediate OOPs Interview Questions in Python
+1)What is multiple inheritance and how is it handled in Python?
+
+2)How does Python resolve the diamond problem in multiple inheritance?
+
+3)What is polymorphism and how is it used in Python?
+
+4)What is abstraction and how can it be achieved in Python?
+
+5)What is the use of the @staticmethod decorator?
+
+6)What is the use of the @classmethod decorator?
+
+7)What is the difference between @staticmethod and @classmethod?
+
+8)What is the purpose of the @property decorator in Python?
+
+9)What are dunder (magic) methods? Give examples like __str__, __repr__, __len__.
+Dunder methods (short for Double UNDERscore methods, also called magic methods) are special methods in Python that begin and end with double underscores like __init__, __str__, __len__, etc.
+__str__() Human-readable string (used by print())
+class Person:
+def __init__(self, name):
+self.name = name
+def __str__(self):
+return f My name is {self.name}
+p = Person(John)
+print(p) # Output: My name is John
+           
+
+ Advanced OOPs Interview Questions in Python
+
+1)How is composition different from inheritance in Python OOP?
+
+2)What is an abstract base class in Python?
+
+3)How do you define and use abstract methods in Python?
+
+4)How can you implement interfaces in Python?
+
+5)Can you implement a singleton class in Python? How?
+
+6)What is the difference between shallow copy and deep copy in Python OOP?
+
+7)What are metaclasses in Python?
+
+8)How do you implement operator overloading in Python?

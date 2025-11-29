@@ -1,0 +1,273 @@
+Good Morning All..
+
+Revision:
+MySQL-Structure Query Language---RDBMS---- tables---rows and cols
+
+Commands
+1)DDL- Data definition Language-
+        create ,drop,alter,truncate
+2)DQL-   Data Query Language-
+           select
+3)DML-Data Manipulation Language-
+          insert ,update,delete
+4)DCL- Data control Language
+             grant,revoke
+5)TCL- transaction control language-
+            commit ,rollback,savepoint
+
+1)create database databasename;
+create database python_1281;
+2)use python_1281;
+3)create table student(rollno int,name varchar(20),city varchar(20),marks int);
+4)show databases;----it returns list of databases
+5)show tables;  --- it returns list of tables
+
+Todays Agenda-
+CRUD Operations
+C-  create table
+R-   Read 
+U-   Update records
+D-   Delete records
+
+1)describe table-
+desc student;
+2)Insert records-
+
+insert into table_name values(val1,v1l2,val3,....valn);
+
+insert into student values(1,"john","pune",78);
+
+insert into student values(3,'martin','nagar',65),(4,'tiger','pune',45),(5,'joe','nashik',55);
+
+insert into student(rollno,name) values(7,'amruta');
+
+3)Display all records-
+select *from table_name;
+
+select *from student;
+
+4)To display student whose marks is greater than 60;
+select *from table_name  where col_name=condition
+
+select *from student where  marks>60;
+select *from student where  marks<60;
+
+conditional operator-
+=
+!=
+>
+>=
+<
+<=
+
+5)To display students whose lives in pune city
+select *from student where city='pune';
+
+6)To display students whose not lives in pune city
+select *from student where city!='pune';
+
+7)delete record-
+
+delete from table_name where condition
+
+delete from student where rollno=7
+delete from student where city='pune'
+
+8)update record
+update table_name set col_name=new_val
+where col_name=val
+
+update student set marks=80 where rollno=1;
+update student set city='pune',marks=75  where rollno=2;
+
+update student set marks=marks+10 where city='pune';
+
+1281@thekiranacademy.com
+
+task-
+mysql> create database capgemini;
+ERROR 1007 (HY000): Can't create database 'capgemini'; database exists
+mysql> create database hcl;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> create table employee;
+ERROR 4028 (HY000): A table must have at least one visible column.
+mysql> create table employee(id int,name varchar(20),profile varchar(20),email varchar(20),salary int,age int,experience int);
+Query OK, 0 rows affected (0.09 sec)
+       create table employee(id int,name varchar(20),profile varchar(20),email varchar(20),salary int,age int,experience int);^C
+mysql> desc employee;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| id         | int         | YES  |     | NULL    |       |
+| name       | varchar(20) | YES  |     | NULL    |       |
+| profile    | varchar(20) | YES  |     | NULL    |       |
+| email      | varchar(20) | YES  |     | NULL    |       |
+| salary     | int         | YES  |     | NULL    |       |
+| age        | int         | YES  |     | NULL    |       |
+| experience | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+7 rows in set (0.01 sec)
+
+mysql> insert into employee values(1,'rani','dev','rani@gmail.com',11000,43,27),(2,'raj','test','raj@gmail.com',21000,33,17),(3,'radha','test','radha@gmail.com',26000,38,21),(4,'raj','dev','raj12@gmail.com',51000,32,12),(5,'john','dev','john@gmail.com',51000,39,27);
+Query OK, 5 rows affected (0.02 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> select * from employee where salary>20000;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    2 | raj   | test    | raj@gmail.com   |  21000 |   33 |         17 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from employee where salary=50000;
+Empty set (0.00 sec)
+
+mysql> select * from employee where salary=51000;
++------+------+---------+-----------------+--------+------+------------+
+| id   | name | profile | email           | salary | age  | experience |
++------+------+---------+-----------------+--------+------+------------+
+|    4 | raj  | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+------+---------+-----------------+--------+------+------------+
+2 rows in set (0.00 sec)
+
+mysql> select name,experience from employee where age>35;
++-------+------------+
+| name  | experience |
++-------+------------+
+| rani  |         27 |
+| radha |         21 |
+| john  |         27 |
++-------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from employee where profile='dev';
++------+------+---------+-----------------+--------+------+------------+
+| id   | name | profile | email           | salary | age  | experience |
++------+------+---------+-----------------+--------+------+------------+
+|    1 | rani | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    4 | raj  | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+------+---------+-----------------+--------+------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select name from employee where profile='test';
++-------+
+| name  |
++-------+
+| raj   |
+| radha |
++-------+
+2 rows in set (0.00 sec)
+
+mysql> select * from employee where salary>=25000;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  51000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select name,email from employee where salary!=51000;
++-------+-----------------+
+| name  | email           |
++-------+-----------------+
+| rani  | rani@gmail.com  |
+| raj   | raj@gmail.com   |
+| radha | radha@gmail.com |
++-------+-----------------+
+3 rows in set (0.00 sec)
+
+mysql> update employee set salary=salary+10000 where experience<20;
+Query OK, 2 rows affected (0.01 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+mysql> select * from employee;
++------+-------+---------+-----------------+--------+------+------------+
+| id   | name  | profile | email           | salary | age  | experience |
++------+-------+---------+-----------------+--------+------+------------+
+|    1 | rani  | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    2 | raj   | test    | raj@gmail.com   |  31000 |   33 |         17 |
+|    3 | radha | test    | radha@gmail.com |  26000 |   38 |         21 |
+|    4 | raj   | dev     | raj12@gmail.com |  61000 |   32 |         12 |
+|    5 | john  | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+-------+---------+-----------------+--------+------+------------+
+5 rows in set (0.00 sec)
+
+mysql> delete from employee where experience=21;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select * from employee;
++------+------+---------+-----------------+--------+------+------------+
+| id   | name | profile | email           | salary | age  | experience |
++------+------+---------+-----------------+--------+------+------------+
+|    1 | rani | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    2 | raj  | test    | raj@gmail.com   |  31000 |   33 |         17 |
+|    4 | raj  | dev     | raj12@gmail.com |  61000 |   32 |         12 |
+|    5 | john | dev     | john@gmail.com  |  51000 |   39 |         27 |
++------+------+---------+-----------------+--------+------+------------+
+4 rows in set (0.00 sec)
+
+mysql> update employee set salary=salary-21000 where name='john';
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> select * from employee;
++------+------+---------+-----------------+--------+------+------------+
+| id   | name | profile | email           | salary | age  | experience |
++------+------+---------+-----------------+--------+------+------------+
+|    1 | rani | dev     | rani@gmail.com  |  11000 |   43 |         27 |
+|    2 | raj  | test    | raj@gmail.com   |  31000 |   33 |         17 |
+|    4 | raj  | dev     | raj12@gmail.com |  61000 |   32 |         12 |
+|    5 | john | dev     | john@gmail.com  |  30000 |   39 |         27 |
++------+------+---------+-----------------+--------+------+------------+
+4 rows in set (0.00 sec)
+
+
+summary:
+create table
+insert records
+delete records
+update records
+desc table_name
+select *from table_name;
+
+Interview question
+1)How to insert record in SQL?
+2)How to insert multiple records?
+3)How to describe table structure?
+4)how to display all records?
+5)how to update records?
+6)how to delete records?
+7)how to create table ?
+8)how to create a database?
+
+1281@thekiranacademy.com
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

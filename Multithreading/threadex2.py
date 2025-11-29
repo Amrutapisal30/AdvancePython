@@ -1,0 +1,7 @@
+from threading import Thread
+class Mythread(Thread):
+    def run(self):
+        print("All is well")
+
+t1=Mythread()
+t1.start()
